@@ -11,12 +11,17 @@ include_once('../utils/jwt-auth.php');
 include_once('../utils/select_data.php');
 header('Access-Control-Allow-Methods: POST');
 
+if(!isAdmin()){
+  header("Location:../index.php");
+  exit;
+}
+
 
 if(isset($_POST['change']))
 
   
-    $tableid = $_POST['tableID'];
-    $currentstatus = $_POST['status'];
+    $tableid = (int)$_POST['tableID'];
+    $currentstatus = (int)$_POST['status'];
     $newstatus = $currentstatus == 1 ? 0 : 1;  
   
     $sql = "UPDATE tables SET status = {$newstatus} WHERE table_id = $tableid";
